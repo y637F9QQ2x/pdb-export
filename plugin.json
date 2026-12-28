@@ -1,0 +1,30 @@
+{
+  "pluginmetadataversion": 2,
+  "name": "PDB Export",
+  "type": [
+    "helper"
+  ],
+  "api": [
+    "python3"
+  ],
+  "description": "Export names, types and prototypes as a matched PDB",
+  "longdescription": "Writes the function and data names, prototypes and types that Binary Ninja recovered into a PDB file matched to the analysed PE image by the GUID and age of its CodeView RSDS record. WinDbg, cdb and other debuggers that read PDB files then show the names in stack traces and in the x, ln, dt and dx commands, and accept breakpoints by name.\n\n## Features\n\n- A standard PDB (MSF 7.0), written in pure Python and matched to the image, which debuggers load without being told to ignore a mismatch.\n- Public symbols for every function and named data variable, function records with prototypes and parameter names, and global variable records with their types.\n- Types: structures, classes, unions, enumerations, bit-fields, arrays, pointers, const and volatile, function types and typedef names, which dt uses to find a type by name. By default the PDB describes the view's user types and every type that the exported functions, variables and user types refer to; a setting describes every type of the view.\n- Three scopes (publics, prototypes, types), and a setting to leave data variables out.\n- Export in a background task with progress and cancellation, written through a temporary file.\n- Tested with cdb and dbghelp on x64 and x86 images, and run inside Binary Ninja 6.0 on live views.\n\n## Usage\n\nOpen a PE image with a CodeView (RSDS) record and run `Plugins > PDB Export > Export PDB...`. Keep the file name that the image expects, add its folder to the debugger's symbol path (.sympath+) and reload the module.\n\nParameter locations, local variables and line numbers are not written. trumank's binja_pdbgen, FakePDB and Binary Ninja's own DWARF Export are credited in the README; no code from them is used.",
+  "license": {
+    "name": "MIT",
+    "text": "MIT License\n\nCopyright (c) 2026 Kazuma Matsumoto\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "platforms": [
+    "Darwin",
+    "Linux",
+    "Windows"
+  ],
+  "installinstructions": {
+    "Darwin": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Linux": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Windows": "Install via the Extension Manager (Plugins > Manage Extensions)."
+  },
+  "dependencies": {},
+  "version": "1.0.0",
+  "author": "Kazuma Matsumoto",
+  "minimumbinaryninjaversion": 10601
+}
